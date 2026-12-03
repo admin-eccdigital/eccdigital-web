@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
         // Klientské prezentace — nesmí do indexu (mají také <meta noindex>)
-        disallow: ["/prezentace-ksp-group/", "/florea/", "/ukazky/", "/rock-point-html5/"],
+        disallow: ["/prezentace-ksp-group/", "/florea/", "/ukazky/", "/rock-point-html5/", "/eurotopin/"],
       },
     ],
     sitemap: `${SITE}/sitemap.xml`,
