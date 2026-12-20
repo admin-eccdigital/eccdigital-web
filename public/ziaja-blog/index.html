@@ -87,6 +87,8 @@ h2{font-size:clamp(26px,3.6vw,46px);line-height:1.15;font-weight:700;letter-spac
 footer{border-top:1px solid rgba(255,255,255,.08);padding:28px 0 36px;font-size:13px;color:rgba(255,255,255,.5)}
 footer .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:#fff}
+.totop{position:fixed;z-index:40;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;font:600 14px Geist,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(8px);transition:.25s}
+.totop.on{opacity:1;visibility:visible;transform:none}
 section,[id]{scroll-margin-top:70px}
 @media(max-width:1080px){.grid.four{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:880px){.nav-links{display:none}.grid,.grid.two{grid-template-columns:1fr}.light{padding:60px 0}.light.first{border-radius:32px 32px 0 0}}
@@ -196,7 +198,7 @@ section,[id]{scroll-margin-top:70px}
 <h3 class="sub">Termín realizace</h3>
 <div class="grid">
 <div class="card"><span class="tag">Krok 1</span><div class="amount">Předběžný souhlas</div><p>Potvrdíte nám návrh a přibližnou cenu.</p></div>
-<div class="card"><span class="tag">Krok 2</span><div class="amount">Start do 10. ledna 2027</div><p>Práce potřebujeme zahájit nejpozději v tomto termínu.</p></div>
+<div class="card"><span class="tag">Krok 2</span><div class="amount">Start v pondělí 11. ledna</div><p>Práce potřebujeme zahájit nejpozději v pondělí 11. ledna 2027.</p></div>
 <div class="card"><span class="tag">Krok 3</span><div class="amount">2 až 3 týdny</div><p>Přibližná doba trvání celého projektu od zahájení.</p></div>
 </div>
 <p class="note">Průběžná tvorba obsahu a dlouhodobá správa SEO a GEO nejsou v ceně. Nabídneme je samostatně podle rozsahu. Konečnou cenu potvrdíme po upřesnění zadání.</p>
@@ -206,8 +208,9 @@ section,[id]{scroll-margin-top:70px}
 </main>
 
 <div class="container cta">
-<div class="cta-box"><h2>Pojďme to <span class="accent">probrat</span></h2><p>Pokud Vám návrh a přibližná cena předběžně vyhovují, dejte nám prosím vědět, ať můžeme začít do 10. ledna 2027.</p><a class="btn-primary" href="mailto:admin@eccdigital.cz?subject=Redesign%20blogu%20Ziaja">Napsat nám</a></div>
+<div class="cta-box"><h2>Pojďme to <span class="accent">probrat</span></h2><p>Pokud Vám návrh a přibližná cena předběžně vyhovují, dejte nám prosím vědět, ať můžeme začít v pondělí 11. ledna 2027.</p><a class="btn-primary" href="mailto:admin@eccdigital.cz?subject=Redesign%20blogu%20Ziaja">Napsat nám</a></div>
 </div>
+<button class="totop" id="totop" type="button">↑ Zpět na začátek</button>
 <footer><div class="container"><div>ECC Digital · Educate · Create · Care · <a href="mailto:admin@eccdigital.cz">admin@eccdigital.cz</a></div><div>Neveřejný návrh pro Ziaja pro Tebe</div></div></footer>
 <script>
 (function(){
@@ -216,7 +219,7 @@ var D={desktop:[1280,800,'Počítač'],tablet:[820,1100,'Tablet'],mobile:[390,84
 function press(attr,val){document.querySelectorAll('['+attr+']').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute(attr)===val));});}
 function fit(){
   var d=D[current],pad=current==='mobile'?24:20;
-  var maxW=stage.clientWidth-pad,maxH=Math.max(520,window.innerHeight-110);
+  var maxW=stage.clientWidth-pad,maxH=(window.innerWidth<700?Math.round(window.innerHeight*0.68):Math.max(520,window.innerHeight-110));
   var k=Math.min(1,maxW/d[0],maxH/d[1]);
   // pocitac na uzkem displeji: radeji vyssi vyrez nez nizky prouzek
   var h=current==='desktop'?Math.max(d[1],Math.round(maxH/k)):d[1];
@@ -236,6 +239,11 @@ frame.addEventListener('load',function(){
   try{var n=frame.contentWindow.location.pathname.split('/').pop()||'index.html';if(n.indexOf('.')<0)n+='.html';press('data-page',n);open.href='web/'+n;}catch(e){}
 });
 window.addEventListener('resize',fit);
+// na telefonu otevirat navrh ve stejne zalozce, aby fungovalo i tlacitko zpet v prohlizeci
+if(window.matchMedia('(max-width:900px)').matches){open.removeAttribute('target');}
+var top=document.getElementById('totop');
+window.addEventListener('scroll',function(){top.classList.toggle('on',window.scrollY>420);},{passive:true});
+top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
 if(window.innerWidth<700){current='mobile';press('data-device','mobile');}
 fit();
 })();
