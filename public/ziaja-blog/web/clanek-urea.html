@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Urea: nenápadná složka s velkým účinkem na pokožku – Ziaja pro Tebe</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;family=Manrope:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Red+Hat+Display:wght@500;600;700&amp;family=Sora:wght@600;700;800&amp;family=Lato:wght@400;700&amp;family=Patrick+Hand&amp;display=swap">
+<style>
+body{margin:0;background:#fbf8f1}
+a{color:#14563e}a:hover{color:#1d1d1b}
+@keyframes zjFloat{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-18px) rotate(calc(var(--r,0deg) + 4deg))}}
+@keyframes zjSpin{to{transform:rotate(360deg)}}
+@keyframes zjMarq{to{transform:translateX(-50%)}}
+@keyframes zjBlob{0%,100%{border-radius:42% 58% 63% 37%/45% 40% 60% 55%}50%{border-radius:60% 40% 35% 65%/55% 62% 38% 45%}}
+@keyframes zjRise{from{transform:translateY(90px) rotate(-3deg) scale(.94)}}
+@keyframes zjWiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.zj-rise{animation:zjRise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+.zj-card{transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}.zj-card:hover{transform:rotate(0deg) translateY(-10px) scale(1.02)!important;box-shadow:0 24px 48px rgba(29,29,27,.14)}
+.zj-chip{transition:transform .3s cubic-bezier(.3,1.8,.5,1)}.zj-chip:hover{transform:rotate(-4deg) scale(1.12)}
+.zj-btn{transition:transform .25s cubic-bezier(.3,1.8,.5,1),background .2s}.zj-btn:hover{transform:scale(1.06) rotate(-1.5deg)}
+.zj-pop{position:absolute;filter:drop-shadow(0 22px 18px rgba(29,29,27,.28)) drop-shadow(0 4px 4px rgba(29,29,27,.18));transition:transform .4s cubic-bezier(.3,1.6,.5,1);pointer-events:none}.zj-card:hover .zj-pop{transform:translateY(-12px) rotate(-3deg)}
+.zj-ic{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#14563e;transition:background .2s,transform .25s cubic-bezier(.3,1.8,.5,1)}.zj-ic:hover{background:#e4ebd5;transform:scale(1.08)}
+.zj-root{--zj-disp:Nunito,sans-serif}
+.zj-root:has(#zjF2:checked){--zj-disp:Manrope,sans-serif}
+.zj-root:has(#zjF3:checked){--zj-disp:'Space Grotesk',sans-serif}
+.zj-root:has(#zjF5:checked){--zj-disp:'Red Hat Display',sans-serif}
+.zj-root:is(:has(#zjF2:checked),:has(#zjF3:checked),:has(#zjF5:checked)) :is(h1,h2,h3,strong.zj-x){font-weight:600!important;letter-spacing:-0.035em!important}
+.zj-root:is(:has(#zjF2:checked),:has(#zjF3:checked),:has(#zjF5:checked)) .zj-th strong{font-weight:600}
+.zj-root:has(#zjF4:checked){--zj-disp:Sora,sans-serif}
+.zj-fsw{position:fixed;left:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:4px;padding:6px;background:#1d1d1b;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:700 13px Lato,sans-serif;color:#fff}
+.zj-fsw b{padding:0 10px 0 8px;font-weight:700;color:#cfcfcf}
+.zj-fsw label{padding:8px 14px;border-radius:999px;cursor:pointer}.zj-fsw label:has(input:checked){background:#fff;color:#1d1d1b}
+.zj-fsw input{position:absolute;opacity:0;pointer-events:none}
+.zj-hero{position:relative;max-width:1280px;margin:0 auto;padding:104px clamp(20px,4vw,56px) 48px;min-height:500px}
+.zj-art{position:absolute;inset:40px 0 0;pointer-events:none}
+.zj-slide{display:none}
+.zj-root:has(#zjH1:checked) .zj-s1,.zj-root:has(#zjH2:checked) .zj-s2,.zj-root:has(#zjH3:checked) .zj-s3,.zj-root:has(#zjH4:checked) .zj-s4{display:block}
+@keyframes zjIn{from{opacity:0;transform:translateY(28px)}}
+@keyframes zjPop{from{opacity:0;transform:translateY(60px) rotate(-10deg) scale(.85)}}
+@keyframes zjGrow{from{transform:scale(.4);opacity:0}}
+.zj-slide .zj-in{animation:zjIn .6s cubic-bezier(.2,.9,.3,1.15) both}
+.zj-slide .zj-in:nth-child(2){animation-delay:.07s}.zj-slide .zj-in:nth-child(3){animation-delay:.14s}.zj-slide .zj-in:nth-child(4){animation-delay:.21s}
+.zj-slide .zj-popin{animation:zjPop .8s cubic-bezier(.2,1.3,.4,1) both .1s}
+.zj-slide .zj-grow{animation:zjGrow .7s cubic-bezier(.2,1.4,.4,1) both}
+.zj-thumbs{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px) 72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.zj-th{position:relative;display:flex;gap:14px;align-items:center;padding:14px 16px 14px 14px;border-radius:22px;background:#fff;border:1.5px solid #eee7d6;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s,background .2s}
+.zj-th:hover{transform:translateY(-6px);box-shadow:0 16px 32px rgba(29,29,27,.10)}
+.zj-th input{position:absolute;opacity:0;pointer-events:none}
+.zj-th .zj-thimg{flex:none;width:64px;height:72px;border-radius:16px;display:grid;place-items:end center;overflow:visible}
+.zj-th .zj-thimg img{height:88px;margin-bottom:4px;filter:drop-shadow(0 8px 8px rgba(29,29,27,.22));transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.zj-th:hover .zj-thimg img{transform:rotate(-8deg) translateY(-4px)}
+.zj-th small{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#5f5a50}
+.zj-th strong{display:block;font-family:var(--zj-disp);font-weight:800;font-size:17px;line-height:22px;margin-top:3px}
+.zj-th::after{content:"";position:absolute;left:18px;right:18px;bottom:-1.5px;height:4px;border-radius:4px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.zj-th:has(input:checked){background:var(--t);border-color:var(--t)}.zj-th:has(input:checked)::after{transform:scaleX(1)}
+.zj-th:has(input:focus-visible){outline:3px solid #14563e;outline-offset:3px}
+@media (max-width:900px){.zj-art{position:relative;inset:auto;height:440px;margin-top:24px}.zj-hero{min-height:0}}
+.zj-root{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")!important;background-size:220px 220px!important}
+.zj-burger{display:none!important}
+@media (max-width:760px){
+.zj-head{padding:16px 20px!important;gap:10px!important}
+.zj-head img{height:30px!important}
+.zj-head .zj-ic{width:38px!important;height:38px!important}
+.zj-root .zj-chip{font-size:16px!important;padding:10px 16px!important}
+.zj-burger{display:inline-grid!important}
+.zj-icons{margin-left:auto!important;gap:4px!important}
+.zj-icons .zj-btn{height:36px!important;padding:0 12px!important;font-size:13px!important}
+.zj-nav{display:none!important;order:5;width:100%;flex-direction:column;align-items:flex-start!important;gap:0!important;padding:8px 0 4px;font-size:20px!important}
+.zj-nav a{padding:12px 0!important;border-bottom:1px solid #e5dcc6!important;width:100%}
+.zj-root:has(#zjMenu:checked) .zj-nav{display:flex!important}
+.zj-root:has(#zjMenu:checked) .zj-burger{background:#e4ebd5}
+.zj-marq{padding:12px 0!important;font-size:16px!important}.zj-marq span{padding:0 22px!important}
+.zj-hero{padding:28px 20px 0!important}
+.zj-root:has(#zjH1:checked) .zj-s1,.zj-root:has(#zjH2:checked) .zj-s2,.zj-root:has(#zjH3:checked) .zj-s3,.zj-root:has(#zjH4:checked) .zj-s4{display:flex!important;flex-direction:column}
+.zj-slide>.zj-art{order:2}
+.zj-slide .zj-btnrow{flex-wrap:nowrap!important;gap:8px!important}
+.zj-slide .zj-btnrow .zj-btn{flex:1 1 auto;justify-content:center;white-space:nowrap}
+.zj-art{position:relative!important;inset:auto!important;height:540px!important;margin:8px -20px 0!important;transform:translateX(-50px);zoom:.6}
+.zj-h1{font-size:40px!important;line-height:44px!important;margin:4px 0 14px!important}
+.zj-slide p{font-size:17px!important;line-height:27px!important;margin-bottom:22px!important}
+.zj-slide .zj-btn{height:44px!important;padding:0 12px!important;font-size:14px!important}
+.zj-thumbs{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;padding:8px 20px 48px!important;scrollbar-width:none}
+@keyframes zjProg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.zj-auto .zj-th:has(input:checked)::after{animation:zjProg 6s linear both}
+.zj-thumbs::-webkit-scrollbar{display:none}
+.zj-th{flex:0 0 76%;scroll-snap-align:start}
+.zj-root h2{font-size:32px!important;line-height:36px!important}
+.zj-latest{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px!important;padding:72px 20px 16px!important;margin:0 -20px;scrollbar-width:none}
+.zj-latest::-webkit-scrollbar{display:none}
+.zj-latest>a{flex:0 0 78%;scroll-snap-align:center}
+.zj-rec{row-gap:112px!important;padding-top:88px!important}
+.zj-rec h3{font-size:24px!important;line-height:30px!important}
+.zj-ingr{grid-template-columns:repeat(2,148px)!important;gap:16px!important}
+.zj-ingr a{width:148px!important;height:148px!important}
+.zj-nl{border-radius:28px!important;padding:36px 22px!important}
+.zj-nl form{flex-direction:column;border-radius:24px!important;padding:8px!important}
+.zj-nl form input{height:44px}
+.zj-fsw{left:8px!important;right:8px;bottom:8px!important;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.zj-fsw b{display:none}
+}
+.zj-hide-m{display:block}@media (max-width:760px){.zj-hide-m{display:none}.zj-h1{font-size:44px!important;line-height:48px!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@keyframes zaRead{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.za-read{position:fixed;top:0;left:0;right:0;height:3px;background:#14563e;transform-origin:left;z-index:60;animation:zaRead linear both;animation-timeline:scroll(root)}
+.za-hero{max-width:1280px;margin:0 auto;padding:40px clamp(20px,4vw,56px) 64px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+.za-crumbs{margin:0 0 18px;font-size:14px;color:#5f5a50}.za-crumbs a{color:#5f5a50}
+.za-tag{display:inline-block;padding:6px 14px;border-radius:999px;background:#dceaf6;color:#2b6089;font:800 13px var(--zj-disp);text-decoration:none}
+.za-h1{margin:16px 0 20px;font:900 58px/64px var(--zj-disp);letter-spacing:-0.03em}
+.za-perex{margin:0 0 20px;font-size:21px;line-height:34px;color:#4a463e;max-width:560px}
+.za-meta{margin:0;font-size:14px;color:#5f5a50}
+.za-visual{position:relative;height:500px}
+.za-blob{position:absolute;left:7%;right:5%;top:96px;bottom:24px;background:#dceaf6;border-radius:42% 58% 63% 37%/45% 40% 60% 55%;animation:zjBlob 11s ease-in-out infinite}
+.za-visual .zj-pop{animation:zjFloat 7s ease-in-out infinite}
+.za-body{max-width:1120px;margin:0 auto;padding:16px clamp(20px,4vw,56px) 96px;display:grid;grid-template-columns:200px minmax(0,680px);gap:80px;justify-content:center;align-items:start}
+.za-toc{position:sticky;top:32px;font-size:15px}
+.za-toc p{margin:0 0 12px;font:800 12px var(--zj-disp);text-transform:uppercase;letter-spacing:.08em;color:#5f5a50}
+.za-toc nav{display:flex;flex-direction:column;border-left:2px solid #e5dcc6}
+.za-toc a{padding:6px 0 6px 16px;color:#4a463e;text-decoration:none;margin-left:-2px;border-left:2px solid transparent}
+.za-toc a:hover{color:#14563e;border-left-color:#14563e}
+.za-art{font-size:19px;line-height:1.75;color:#2b2a27}
+.za-art p{margin:0 0 22px}
+.za-art h2{margin:52px 0 16px;font:800 32px/38px var(--zj-disp);letter-spacing:-0.02em;color:#1d1d1b;scroll-margin-top:24px}
+.za-art ul{margin:0 0 24px;padding-left:22px}.za-art li{margin-bottom:8px}.za-art li::marker{color:#14563e}
+.za-sum{background:#fff;border:1px solid #e5dcc6;border-radius:20px;padding:24px 28px 8px;margin:0 0 40px;font-size:18px}
+.za-sum b.za-k{display:block;margin-bottom:10px;font:800 12px var(--zj-disp);text-transform:uppercase;letter-spacing:.08em;color:#14563e}
+.za-tip{margin:32px 0;padding:4px 0 4px 22px;border-left:4px solid #14563e;color:#2b2a27}
+.za-tip b{display:block;font:800 14px var(--zj-disp);color:#14563e;margin-bottom:4px}
+.za-prod{position:relative;display:flex;align-items:center;gap:24px;margin:36px 0;padding:22px 24px 22px 150px;background:#dceaf6;border-radius:22px;min-height:120px}
+.za-prod .zj-pop{left:28px;bottom:14px;height:190px;width:82px;object-fit:contain}
+.za-prod p{margin:0;font-size:16px;line-height:24px}.za-prod small{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#2b6089;font-weight:700}
+.za-prod .zj-btn{margin-left:auto;flex:none}
+.za-faq{border-top:1px solid #d8cfba}.za-faq details{border-bottom:1px solid #d8cfba}
+.za-faq summary{display:flex;justify-content:space-between;gap:16px;padding:18px 0;cursor:pointer;list-style:none;font:800 18px var(--zj-disp)}
+.za-faq summary::-webkit-details-marker{display:none}.za-faq p{margin:0 0 18px;font-size:17px}
+.za-faq .za-plus{transition:transform .3s;color:#14563e}.za-faq details[open] .za-plus{transform:rotate(45deg)}
+.za-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:72px;margin-bottom:8px}
+.za-card{display:block;background:#fff;border:1px solid #eee7d6;border-radius:20px;text-decoration:none;color:#1d1d1b;position:relative}
+.za-card .za-top{position:relative;height:150px;border-radius:19px 19px 0 0}
+.za-card .zj-pop{left:50%;transform:translateX(-50%);top:-40px;height:180px;object-fit:contain}
+.za-card:hover .zj-pop{transform:translateX(-50%) translateY(-8px)}
+.za-card .za-txt{padding:16px 18px 18px;font-size:15px;line-height:22px}
+.za-rel{max-width:1280px;margin:0 auto;padding:24px clamp(20px,4vw,56px) 96px}
+@media (max-width:900px){.za-body{grid-template-columns:minmax(0,1fr);gap:0}.za-toc{display:none}}
+@media (max-width:760px){
+.za-hero{grid-template-columns:minmax(0,1fr);gap:8px;padding:24px 20px 24px}
+.za-h1{font-size:38px!important;line-height:42px!important}
+.za-perex{font-size:18px;line-height:29px}
+.za-visual{height:500px;zoom:.66}
+.za-body{padding:8px 20px 64px}
+.za-art{font-size:18px;line-height:1.7}
+.za-art h2{font-size:26px!important;line-height:31px!important;margin-top:40px}
+.za-sum{padding:20px 20px 4px;font-size:17px}
+.za-prod{flex-wrap:wrap;padding:20px 20px 20px 118px;gap:12px}
+.za-prod .zj-pop{left:18px;height:160px;width:70px}
+.za-prod .zj-btn{margin-left:0}
+.za-cards.zj-latest>a{flex:0 0 72%}
+.za-rel{padding:8px 20px 64px}
+}
+</style>
+<style>@media (max-width:760px){html{scrollbar-width:none}html::-webkit-scrollbar{display:none}}</style>
+</head>
+<body>
+<div class="zj-root" style="font-family:Lato,Helvetica,Arial,sans-serif;color:#1d1d1b;background:#fbf8f1;overflow:hidden">
+<div class="za-read" aria-hidden="true"></div>
+<div class="zj-fsw" role="radiogroup" aria-label="Písmo nadpisů"><b>písmo nadpisů</b>
+  <label><input type="radio" name="zjF" id="zjF1" checked>Nunito</label>
+  <label style="font-family:Manrope,sans-serif"><input type="radio" name="zjF" id="zjF2">Manrope</label>
+  <label style="font-family:'Space Grotesk',sans-serif"><input type="radio" name="zjF" id="zjF3">Space Grotesk</label>
+  <label style="font-family:'Red Hat Display',sans-serif"><input type="radio" name="zjF" id="zjF5">Red Hat Display</label>
+  <label style="font-family:Sora,sans-serif"><input type="radio" name="zjF" id="zjF4">Sora</label>
+</div>
+<header class="zj-head" style="display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding:34px clamp(20px,4vw,56px) 34px">
+  <a href="index.html" aria-label="Ziaja pro Tebe – úvod" style="margin-right:auto"><img src="assets/ziaja-pro-tebe.svg" alt="Ziaja pro Tebe" style="height:42px;display:block"></a>
+  <nav class="zj-nav" aria-label="Hlavní" style="display:flex;flex-wrap:wrap;align-items:center;gap:32px;font-family:var(--zj-disp);font-weight:800;font-size:16px">
+    <a href="#" style="color:#1d1d1b;text-decoration:none;">naše řady</a>
+    <a href="#" style="color:#1d1d1b;text-decoration:none">tipy &amp; rady</a>
+    <a href="#" style="color:#1d1d1b;text-decoration:none;border-bottom:3px solid #14563e;padding-bottom:4px">aktivní látky</a>
+    <a href="#" style="color:#1d1d1b;text-decoration:none">o nás</a>
+  </nav>
+  <div class="zj-icons" style="display:flex;align-items:center;gap:12px;margin-left:12px">
+    <a class="zj-ic" href="#" aria-label="Hledat v článcích" title="Hledat v článcích"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m20 20-4.6-4.6"></path></svg></a>
+    <a class="zj-btn" href="#" style="display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:999px;background:#14563e;color:#fff;text-decoration:none;font-family:var(--zj-disp);font-weight:800;font-size:15px">do e-shopu →</a>
+    <label class="zj-ic zj-burger" aria-label="Menu"><input type="checkbox" id="zjMenu" style="position:absolute;opacity:0;pointer-events:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"></path></svg></label>
+  </div>
+</header>
+
+<section class="za-hero">
+  <div>
+    <p class="za-crumbs"><a href="index.html">blog</a> / <a href="#">aktivní látky</a> / urea</p>
+    <a class="za-tag" href="#">aktivní látky</a>
+    <h1 class="za-h1">Urea: nenápadná složka s velkým účinkem na pokožku</h1>
+    <p class="za-perex">Na obalu krému zní urea vědecky, ve skutečnosti je to látka, kterou má pokožka sama. Vysvětlíme, co dělá a proč na koncentraci záleží.</p>
+    <p class="za-meta">redakce Ziaja pro Tebe · 11. 8. 2026 · 7 min čtení</p>
+  </div>
+  <div class="za-visual">
+    <div class="za-blob"></div>
+    <img class="zj-pop" src="assets/cut2-urea-telo.png" alt="Ziaja Med Ultra Hydration Urea tělové mléko 5 %" style="left:16%;top:12px;width:128px;height:440px;object-fit:contain;animation-delay:.4s">
+    <img class="zj-pop" src="assets/cut2-urea-nohy.png" alt="Ziaja Med Ultra Hydration Urea krém na nohy 15 %" style="left:38%;top:40px;width:176px;height:408px;object-fit:contain">
+    <img class="zj-pop" src="assets/cut2-urea-ruce.png" alt="Ziaja Med Ultra Hydration Urea krém na ruce 10 %" style="left:63%;top:84px;width:150px;height:348px;object-fit:contain;animation-delay:.8s">
+  </div>
+</section>
+
+<div class="za-body">
+  <aside class="za-toc">
+    <p>na této stránce</p>
+    <nav aria-label="Obsah článku"><a href="#co">Co je urea</a><a href="#funkce">Jak funguje</a><a href="#koncentrace">Záleží na koncentraci</a><a href="#vyhody">Výhody pravidelné péče</a><a href="#kombinace">S čím ji kombinovat</a><a href="#produkty">Produkty s ureou</a><a href="#faq">Časté otázky</a></nav>
+  </aside>
+  <article class="za-art">
+    <div class="za-sum"><b class="za-k">ve zkratce</b>
+      <ul>
+        <li>Urea tvoří zhruba 7–10 % přirozeného zvlhčujícího faktoru pokožky (NMF).</li>
+        <li>S věkem jí v pokožce ubývá, proto ji doplňujeme kosmetikou.</li>
+        <li>Pod 10 % hydratuje a zjemňuje, nad 10 % navíc exfoliuje zrohovatělá místa.</li>
+      </ul>
+    </div>
+
+    <h2 id="co">Co je urea?</h2>
+    <p>Urea je sloučenina, která se přirozeně vyskytuje v lidském těle. Chemicky jde o diamid kyseliny uhličité, na obalech ji najdete pod INCI názvem <b>Urea</b>. V kosmetice se vyrábí synteticky.</p>
+    <p>Najdeme ji v korneocytech, buňkách rohové vrstvy pokožky, kde tvoří zhruba 7–10 % přirozeného zvlhčujícího faktoru. Protože jí s věkem ubývá, má smysl ji doplňovat. Kosmetika využívá i její deriváty, například alantoin, který podporuje regeneraci.</p>
+
+    <h2 id="funkce">Jak funguje?</h2>
+    <p>Urea na sebe váže molekuly vody a drží je v pokožce, takže hydratuje intenzivně a dlouho. Zároveň podporuje kožní bariéru a snižuje odpařování vody z epidermis, odborně TEWL.</p>
+    <p>Dobře hydratovaná pokožka je odolnější a méně náchylná k podráždění. Proto se urea objevuje v péči o suchou, citlivou i atopickou pokožku.</p>
+
+    <h2 id="koncentrace">Záleží na koncentraci</h2>
+    <p>Do 10 % urea hydratuje, zjemňuje a regeneruje. Nad 10 % začíná působit keratolyticky, tedy odlupuje odumřelé buňky. Proto má krém na obličej jiné procento než maska na paty.</p>
+    <ul>
+      <li><b>Hydratace (do 10 %):</b> pleťový krém 3 %, čisticí pěna 5 %, tělové mléko 5 %, krém na ruce 10 %.</li>
+      <li><b>Hydratace a exfoliace (nad 10 %):</b> krém na nohy 15 %, maska na nohy 20 %.</li>
+    </ul>
+
+    <div class="za-prod">
+      <img class="zj-pop" src="assets/cut2-urea-nohy.png" alt="Ziaja Med krém na nohy s ureou 15 %" style="">
+      <p><small>zmíněno v článku</small><b>Ultrahydratační kúra:</b> krém na nohy s ureou 15 %, 100 ml<br><b>149 Kč</b></p>
+      <a class="zj-btn" href="#" style="display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:#1d1d1b;color:#fff;text-decoration:none;font:800 14px var(--zj-disp)">do košíku</a>
+    </div>
+
+    <h2 id="vyhody">Výhody pravidelné péče</h2>
+    <p>Při pravidelném používání přípravků s ureou si všimnete hlavně těchto změn:</p>
+    <ul>
+      <li>měkčí a pružnější pokožka, hlavně suchá a dehydratovaná,</li>
+      <li>hladší lokty, kolena a paty díky odstraňování odumřelých buněk,</li>
+      <li>silnější bariéra proti znečištění a změnám počasí,</li>
+      <li>podpora v dermatologické péči při ekzému, lupénce či atopické dermatitidě.</li>
+    </ul>
+
+    <h2 id="kombinace">S čím ji kombinovat</h2>
+    <p>Urea se dobře snáší s látkami, které obnovují bariéru a zklidňují: s ceramidy, alantoinem, niacinamidem, glycerinem a panthenolem nebo s rostlinnými oleji a másly. Na zrohovatělá místa ji můžete doplnit kyselinou mléčnou či salicylovou.</p>
+    <div class="za-tip"><b>tip od nás</b>Vyšší koncentrace (15–20 %) používejte cíleně na paty, lokty a kolena. Na obličej a celé tělo sáhněte po produktech do 5 %.</div>
+
+    <h2 id="produkty">Produkty s ureou</h2>
+    <div class="za-cards zj-latest">
+      <a class="za-card zj-card" href="#"><div class="za-top" style="background:#dceaf6"><img class="zj-pop" src="assets/cut2-urea-ruce.png" alt="" style="width:78px"></div><div class="za-txt"><b>krém na ruce</b> s ureou 10 %, 100 ml<br><b>149 Kč</b></div></a>
+      <a class="za-card zj-card" href="#"><div class="za-top" style="background:#dceaf6"><img class="zj-pop" src="assets/cut2-urea-telo.png" alt="" style="width:54px"></div><div class="za-txt"><b>tělové mléko</b> s ureou 5 %, 400 ml<br><b>209 Kč</b></div></a>
+      <a class="za-card zj-card" href="#"><div class="za-top" style="background:#dceaf6"><img class="zj-pop" src="assets/cut2-urea-nohy.png" alt="" style="width:78px"></div><div class="za-txt"><b>krém na nohy</b> s ureou 15 %, 100 ml<br><b>149 Kč</b></div></a>
+    </div>
+
+    <h2 id="faq">Časté otázky</h2>
+    <div class="za-faq">
+      <details open><summary>Je urea vhodná pro diabetiky?<span class="za-plus" aria-hidden="true">+</span></summary><p>Ultrahydratační kúra s ureou se diabetikům doporučuje, protože cílí na suchou a zrohovatělou pokožku nohou.</p></details>
+      <details><summary>Jaké procento urey zvolit na obličej?<span class="za-plus" aria-hidden="true">+</span></summary><p>Na obličej nižší koncentrace, která hydratuje (pleťový krém má 3 %). Vyšší procenta patří na paty a lokty.</p></details>
+      <details><summary>Pomáhá urea i pleti s akné?<span class="za-plus" aria-hidden="true">+</span></summary><p>Může péči o akné doplnit, protože pomáhá omezovat vznik nových vyrážek a zlepšuje celkový stav pokožky.</p></details>
+    </div>
+  </article>
+</div>
+
+<section class="za-rel">
+  <h2 style="font:900 36px var(--zj-disp);margin:0">mohlo by tě zajímat</h2>
+  <div class="za-cards zj-latest" style="padding-top:88px">
+    <a class="za-card zj-card" href="#"><div class="za-top" style="background:#f7e2ea"><img class="zj-pop" src="assets/cut-marshmallow.png" alt="" style="width:62px"></div><div class="za-txt"><span style="font-size:13px;color:#5f5a50">aktivní látky</span><h3 style="font:800 20px/26px var(--zj-disp);margin:4px 0 0">Kyselina hyaluronová v péči o obličej</h3></div></a>
+    <a class="za-card zj-card" href="#"><div class="za-top" style="background:#ebdfd2"><img class="zj-pop" src="assets/cut2-kakao.png" alt="" style="width:62px"></div><div class="za-txt"><span style="font-size:13px;color:#5f5a50">tipy &amp; rady</span><h3 style="font:800 20px/26px var(--zj-disp);margin:4px 0 0">Jak poznat, že je pokožka suchá</h3></div></a>
+    <a class="za-card zj-card" href="#"><div class="za-top" style="background:#d5eeea"><img class="zj-pop" src="assets/cut2-manuka.png" alt="" style="width:60px"></div><div class="za-txt"><span style="font-size:13px;color:#5f5a50">tipy &amp; rady</span><h3 style="font:800 20px/26px var(--zj-disp);margin:4px 0 0">7 tipů v péči o nohy</h3></div></a>
+  </div>
+</section>
+
+<footer style="background:#1d1d1b;color:#fff;padding:56px clamp(20px,4vw,56px)">
+  <div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;align-items:flex-start">
+    <img src="assets/ziaja-pro-tebe-white.svg" alt="Ziaja pro Tebe" style="height:40px">
+    <nav aria-label="Patička" style="display:flex;flex-wrap:wrap;gap:24px;font-family:var(--zj-disp);font-weight:700"><a href="#" style="color:#fff">e-shop</a><a href="#" style="color:#fff">prodejny</a><a href="#" style="color:#fff">kontakt</a><a href="#" style="color:#fff">ochrana osobních údajů</a></nav>
+    <span style="font-size:14px;color:#cfcfcf">© 2026 Ziaja pro Tebe</span>
+  </div>
+</footer>
+</div>
+</body>
+</html>

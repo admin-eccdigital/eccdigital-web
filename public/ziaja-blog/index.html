@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Ziaja pro Tebe — redesign blogu · ECC Digital</title>
+<link rel="icon" href="/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2eee6;--card:#fff;--ink:#1f1f1c;--muted:#6b6a63;--line:#e2dccf;--green:#15573f;--soft:#e4ecd9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 24px 64px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+h1{font:900 clamp(30px,4vw,46px)/1.05 Nunito,sans-serif;margin:8px 0 10px}
+header p{max-width:620px;color:var(--muted)}
+h2{font:900 24px/1.2 Nunito,sans-serif;margin-bottom:16px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(242,238,230,.96);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.group{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+.group button{border:0;background:none;font:700 13px Manrope,sans-serif;color:var(--ink);padding:9px 16px;border-radius:999px;cursor:pointer}
+.group button[aria-pressed="true"]{background:var(--green);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:11px 18px;border-radius:999px}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.stage{margin:20px 0 0;display:flex;justify-content:center}
+.device{background:var(--ink);padding:10px;border-radius:18px;box-shadow:0 22px 50px -24px rgba(0,0,0,.45);max-width:100%}
+.device.mobile{border-radius:42px;padding:12px}
+.screen{overflow:hidden;background:#fff;border-radius:9px;position:relative}
+.mobile .screen{border-radius:31px}
+iframe{border:0;display:block;transform-origin:0 0;background:#fff}
+.size{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
+section{margin-top:52px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{font:800 17px/1.3 Nunito,sans-serif;margin-bottom:6px}
+.card p{color:var(--muted);font-size:14px}
+.note{background:var(--soft);border-radius:18px;padding:20px 24px;margin-top:14px;font-size:14px}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+footer a{color:var(--ink)}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.wrap{padding:20px 14px 48px}.bar{position:static}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div>
+<span class="kicker">Ziaja pro Tebe × ECC Digital · návrh k diskusi</span>
+<h1>Redesign blogu</h1>
+<p>Interaktivní náhled nového vzhledu: úvodní stránka blogu a detail článku. V náhledu lze rolovat, klikat a přecházet mezi oběma stránkami.</p>
+</div>
+<a class="btn" id="open" href="web/index.html" target="_blank" rel="noopener">Otevřít na celé okno ↗</a>
+</header>
+
+<div class="bar">
+<div class="group" role="group" aria-label="Stránka">
+<button data-page="index.html" aria-pressed="true">Úvodní stránka</button>
+<button data-page="clanek-urea.html" aria-pressed="false">Článek o ureji</button>
+</div>
+<div class="group" role="group" aria-label="Zařízení">
+<button data-device="desktop" aria-pressed="true">Počítač</button>
+<button data-device="tablet" aria-pressed="false">Tablet</button>
+<button data-device="mobile" aria-pressed="false">Mobil</button>
+</div>
+</div>
+
+<div class="stage"><div class="device"><div class="screen"><iframe id="view" src="web/index.html" title="Náhled blogu Ziaja pro Tebe"></iframe></div></div></div>
+<p class="size" id="size" aria-live="polite"></p>
+
+<section>
+<h2>Na co se podívat</h2>
+<div class="grid">
+<div class="card"><h3>Úvodní blok se čtyřmi tématy</h3><p>Kliknutím na kartu pod hlavním obrázkem se přepne téma. Na mobilu se témata střídají sama.</p></div>
+<div class="card"><h3>Orientace podle řad a látek</h3><p>Čtenář si vybírá podle produktové řady nebo podle aktivní látky, nejen podle data článku.</p></div>
+<div class="card"><h3>Článek propojený s e-shopem</h3><p>Shrnutí na začátku, obsah po straně, zmíněné produkty přímo v textu a časté otázky na konci.</p></div>
+</div>
+<div class="note"><strong>Písmo nadpisů k výběru.</strong> Dole v náhledu je přepínač pěti písem. Vyberte prosím to, které má blog používat. V ostrém provozu přepínač nebude.</div>
+<div class="note"><strong>Jde o vzorovou ukázku.</strong> Texty, ceny a data jsou ilustrační. Aktivní jsou odkazy na úvodní stránku a na článek o ureji, ostatní zatím nikam nevedou.</div>
+</section>
+
+<footer><div>Připomínky a schválení: <a href="mailto:admin@eccdigital.cz">admin@eccdigital.cz</a></div><div>Neveřejný náhled · <a href="https://eccdigital.cz">eccdigital.cz</a></div></footer>
+</div>
+<script>
+(function(){
+var frame=document.getElementById('view'),device=document.querySelector('.device'),screen=document.querySelector('.screen'),info=document.getElementById('size'),open=document.getElementById('open'),stage=document.querySelector('.stage');
+var D={desktop:[1280,800,'Počítač'],tablet:[820,1100,'Tablet'],mobile:[390,844,'Mobil']},current='desktop';
+function press(attr,val){document.querySelectorAll('['+attr+']').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute(attr)===val));});}
+function fit(){
+  var d=D[current],pad=current==='mobile'?24:20;
+  var maxW=stage.clientWidth-pad,maxH=Math.max(520,window.innerHeight-130);
+  var k=Math.min(1,maxW/d[0],maxH/d[1]);
+  // pocitac na uzkem displeji: radeji vyssi vyrez nez nizky prouzek
+  var h=current==='desktop'?Math.max(d[1],Math.round(maxH/k)):d[1];
+  if(current==='desktop')h=Math.min(h,1400);
+  device.className='device '+current;
+  frame.style.width=d[0]+'px';frame.style.height=h+'px';frame.style.transform='scale('+k+')';
+  screen.style.width=Math.floor(d[0]*k)+'px';screen.style.height=Math.floor(h*k)+'px';
+  info.textContent=d[2]+' · šířka '+d[0]+' px'+(k<1?' · zmenšeno na '+Math.round(k*100)+' %':'');
+}
+document.addEventListener('click',function(e){
+  var p=e.target.closest('[data-page]'),d=e.target.closest('[data-device]');
+  if(p){frame.src='web/'+p.getAttribute('data-page');press('data-page',p.getAttribute('data-page'));open.href='web/'+p.getAttribute('data-page');}
+  if(d){current=d.getAttribute('data-device');press('data-device',current);fit();}
+});
+// klik uvnitr nahledu (logo, karta clanku) prepne i zalozku nahore
+frame.addEventListener('load',function(){
+  try{var n=frame.contentWindow.location.pathname.split('/').pop()||'index.html';if(n.indexOf('.')<0)n+='.html';press('data-page',n);open.href='web/'+n;}catch(e){}
+});
+window.addEventListener('resize',fit);
+if(window.innerWidth<700){current='mobile';press('data-device','mobile');}
+fit();
+})();
+</script>
+</body>
+</html>

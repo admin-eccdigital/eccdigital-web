@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ziaja pro Tebe – blog (vzorová homepage)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;family=Manrope:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Red+Hat+Display:wght@500;600;700&amp;family=Sora:wght@600;700;800&amp;family=Lato:wght@400;700&amp;family=Patrick+Hand&amp;display=swap">
+<style>
+body{margin:0;background:#fbf8f1}
+a{color:#14563e}a:hover{color:#1d1d1b}
+@keyframes zjFloat{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-18px) rotate(calc(var(--r,0deg) + 4deg))}}
+@keyframes zjSpin{to{transform:rotate(360deg)}}
+@keyframes zjMarq{to{transform:translateX(-50%)}}
+@keyframes zjBlob{0%,100%{border-radius:42% 58% 63% 37%/45% 40% 60% 55%}50%{border-radius:60% 40% 35% 65%/55% 62% 38% 45%}}
+@keyframes zjRise{from{transform:translateY(90px) rotate(-3deg) scale(.94)}}
+@keyframes zjWiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.zj-rise{animation:zjRise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+.zj-card{transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}.zj-card:hover{transform:rotate(0deg) translateY(-10px) scale(1.02)!important;box-shadow:0 24px 48px rgba(29,29,27,.14)}
+.zj-chip{transition:transform .3s cubic-bezier(.3,1.8,.5,1)}.zj-chip:hover{transform:rotate(-4deg) scale(1.12)}
+.zj-btn{transition:transform .25s cubic-bezier(.3,1.8,.5,1),background .2s}.zj-btn:hover{transform:scale(1.06) rotate(-1.5deg)}
+.zj-pop{position:absolute;filter:drop-shadow(0 22px 18px rgba(29,29,27,.28)) drop-shadow(0 4px 4px rgba(29,29,27,.18));transition:transform .4s cubic-bezier(.3,1.6,.5,1);pointer-events:none}.zj-card:hover .zj-pop{transform:translateY(-12px) rotate(-3deg)}
+.zj-ic{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#14563e;transition:background .2s,transform .25s cubic-bezier(.3,1.8,.5,1)}.zj-ic:hover{background:#e4ebd5;transform:scale(1.08)}
+.zj-root{--zj-disp:Nunito,sans-serif}
+.zj-root:has(#zjF2:checked){--zj-disp:Manrope,sans-serif}
+.zj-root:has(#zjF3:checked){--zj-disp:'Space Grotesk',sans-serif}
+.zj-root:has(#zjF5:checked){--zj-disp:'Red Hat Display',sans-serif}
+.zj-root:is(:has(#zjF2:checked),:has(#zjF3:checked),:has(#zjF5:checked)) :is(h1,h2,h3,strong.zj-x){font-weight:600!important;letter-spacing:-0.035em!important}
+.zj-root:is(:has(#zjF2:checked),:has(#zjF3:checked),:has(#zjF5:checked)) .zj-th strong{font-weight:600}
+.zj-root:has(#zjF4:checked){--zj-disp:Sora,sans-serif}
+.zj-fsw{position:fixed;left:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:4px;padding:6px;background:#1d1d1b;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:700 13px Lato,sans-serif;color:#fff}
+.zj-fsw b{padding:0 10px 0 8px;font-weight:700;color:#cfcfcf}
+.zj-fsw label{padding:8px 14px;border-radius:999px;cursor:pointer}.zj-fsw label:has(input:checked){background:#fff;color:#1d1d1b}
+.zj-fsw input{position:absolute;opacity:0;pointer-events:none}
+.zj-hero{position:relative;max-width:1280px;margin:0 auto;padding:104px clamp(20px,4vw,56px) 48px;min-height:500px}
+.zj-art{position:absolute;inset:40px 0 0;pointer-events:none}
+.zj-slide{display:none}
+.zj-root:has(#zjH1:checked) .zj-s1,.zj-root:has(#zjH2:checked) .zj-s2,.zj-root:has(#zjH3:checked) .zj-s3,.zj-root:has(#zjH4:checked) .zj-s4{display:block}
+@keyframes zjIn{from{opacity:0;transform:translateY(28px)}}
+@keyframes zjPop{from{opacity:0;transform:translateY(60px) rotate(-10deg) scale(.85)}}
+@keyframes zjGrow{from{transform:scale(.4);opacity:0}}
+.zj-slide .zj-in{animation:zjIn .6s cubic-bezier(.2,.9,.3,1.15) both}
+.zj-slide .zj-in:nth-child(2){animation-delay:.07s}.zj-slide .zj-in:nth-child(3){animation-delay:.14s}.zj-slide .zj-in:nth-child(4){animation-delay:.21s}
+.zj-slide .zj-popin{animation:zjPop .8s cubic-bezier(.2,1.3,.4,1) both .1s}
+.zj-slide .zj-grow{animation:zjGrow .7s cubic-bezier(.2,1.4,.4,1) both}
+.zj-thumbs{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px) 72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.zj-th{position:relative;display:flex;gap:14px;align-items:center;padding:14px 16px 14px 14px;border-radius:22px;background:#fff;border:1.5px solid #eee7d6;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s,background .2s}
+.zj-th:hover{transform:translateY(-6px);box-shadow:0 16px 32px rgba(29,29,27,.10)}
+.zj-th input{position:absolute;opacity:0;pointer-events:none}
+.zj-th .zj-thimg{flex:none;width:64px;height:72px;border-radius:16px;display:grid;place-items:end center;overflow:visible}
+.zj-th .zj-thimg img{height:88px;margin-bottom:4px;filter:drop-shadow(0 8px 8px rgba(29,29,27,.22));transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.zj-th:hover .zj-thimg img{transform:rotate(-8deg) translateY(-4px)}
+.zj-th small{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#5f5a50}
+.zj-th strong{display:block;font-family:var(--zj-disp);font-weight:800;font-size:17px;line-height:22px;margin-top:3px}
+.zj-th::after{content:"";position:absolute;left:18px;right:18px;bottom:-1.5px;height:4px;border-radius:4px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.zj-th:has(input:checked){background:var(--t);border-color:var(--t)}.zj-th:has(input:checked)::after{transform:scaleX(1)}
+.zj-th:has(input:focus-visible){outline:3px solid #14563e;outline-offset:3px}
+@media (max-width:900px){.zj-art{position:relative;inset:auto;height:440px;margin-top:24px}.zj-hero{min-height:0}}
+.zj-root{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")!important;background-size:220px 220px!important}
+.zj-burger{display:none!important}
+@media (max-width:760px){
+.zj-head{padding:16px 20px!important;gap:10px!important}
+.zj-head img{height:30px!important}
+.zj-head .zj-ic{width:38px!important;height:38px!important}
+.zj-root .zj-chip{font-size:16px!important;padding:10px 16px!important}
+.zj-burger{display:inline-grid!important}
+.zj-icons{margin-left:auto!important;gap:4px!important}
+.zj-icons .zj-btn{height:36px!important;padding:0 12px!important;font-size:13px!important}
+.zj-nav{display:none!important;order:5;width:100%;flex-direction:column;align-items:flex-start!important;gap:0!important;padding:8px 0 4px;font-size:20px!important}
+.zj-nav a{padding:12px 0!important;border-bottom:1px solid #e5dcc6!important;width:100%}
+.zj-root:has(#zjMenu:checked) .zj-nav{display:flex!important}
+.zj-root:has(#zjMenu:checked) .zj-burger{background:#e4ebd5}
+.zj-marq{padding:12px 0!important;font-size:16px!important}.zj-marq span{padding:0 22px!important}
+.zj-hero{padding:28px 20px 0!important}
+.zj-root:has(#zjH1:checked) .zj-s1,.zj-root:has(#zjH2:checked) .zj-s2,.zj-root:has(#zjH3:checked) .zj-s3,.zj-root:has(#zjH4:checked) .zj-s4{display:flex!important;flex-direction:column}
+.zj-slide>.zj-art{order:2}
+.zj-slide .zj-btnrow{flex-wrap:nowrap!important;gap:8px!important}
+.zj-slide .zj-btnrow .zj-btn{flex:1 1 auto;justify-content:center;white-space:nowrap}
+.zj-art{position:relative!important;inset:auto!important;height:540px!important;margin:8px -20px 0!important;transform:translateX(-50px);zoom:.6}
+.zj-h1{font-size:40px!important;line-height:44px!important;margin:4px 0 14px!important}
+.zj-slide p{font-size:17px!important;line-height:27px!important;margin-bottom:22px!important}
+.zj-slide .zj-btn{height:44px!important;padding:0 12px!important;font-size:14px!important}
+.zj-thumbs{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;padding:8px 20px 48px!important;scrollbar-width:none}
+@keyframes zjProg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.zj-auto .zj-th:has(input:checked)::after{animation:zjProg 6s linear both}
+.zj-thumbs::-webkit-scrollbar{display:none}
+.zj-th{flex:0 0 76%;scroll-snap-align:start}
+.zj-root h2{font-size:32px!important;line-height:36px!important}
+.zj-latest{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px!important;padding:72px 20px 16px!important;margin:0 -20px;scrollbar-width:none}
+.zj-latest::-webkit-scrollbar{display:none}
+.zj-latest>a{flex:0 0 78%;scroll-snap-align:center}
+.zj-rec{row-gap:112px!important;padding-top:88px!important}
+.zj-rec h3{font-size:24px!important;line-height:30px!important}
+.zj-ingr{grid-template-columns:repeat(2,148px)!important;gap:16px!important}
+.zj-ingr a{width:148px!important;height:148px!important}
+.zj-nl{border-radius:28px!important;padding:36px 22px!important}
+.zj-nl form{flex-direction:column;border-radius:24px!important;padding:8px!important}
+.zj-nl form input{height:44px}
+.zj-fsw{left:8px!important;right:8px;bottom:8px!important;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.zj-fsw b{display:none}
+}
+.zj-hide-m{display:block}@media (max-width:760px){.zj-hide-m{display:none}.zj-h1{font-size:44px!important;line-height:48px!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>@media (max-width:760px){html{scrollbar-width:none}html::-webkit-scrollbar{display:none}}</style>
+</head>
+<body>
+<div class="zj-root" style="font-family:Lato,Helvetica,Arial,sans-serif;color:#1d1d1b;background:#fbf8f1;overflow:hidden">
+<div class="zj-fsw" role="radiogroup" aria-label="Písmo nadpisů"><b>písmo nadpisů</b>
+  <label><input type="radio" name="zjF" id="zjF1" checked>Nunito</label>
+  <label style="font-family:Manrope,sans-serif"><input type="radio" name="zjF" id="zjF2">Manrope</label>
+  <label style="font-family:'Space Grotesk',sans-serif"><input type="radio" name="zjF" id="zjF3">Space Grotesk</label>
+  <label style="font-family:'Red Hat Display',sans-serif"><input type="radio" name="zjF" id="zjF5">Red Hat Display</label>
+  <label style="font-family:Sora,sans-serif"><input type="radio" name="zjF" id="zjF4">Sora</label>
+</div>
+
+<header class="zj-head" style="display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding:34px clamp(20px,4vw,56px) 34px">
+  <a href="#" aria-label="Ziaja pro Tebe – úvod" style="margin-right:auto"><img src="assets/ziaja-pro-tebe.svg" alt="Ziaja pro Tebe" style="height:42px;display:block"></a>
+  <nav class="zj-nav" aria-label="Hlavní" style="display:flex;flex-wrap:wrap;align-items:center;gap:32px;font-family:var(--zj-disp);font-weight:800;font-size:16px">
+    <a href="#" style="color:#1d1d1b;text-decoration:none;border-bottom:3px solid #14563e;padding-bottom:4px">naše řady</a>
+    <a href="#" style="color:#1d1d1b;text-decoration:none">tipy &amp; rady</a>
+    <a href="#" style="color:#1d1d1b;text-decoration:none">aktivní látky</a>
+    <a href="#" style="color:#1d1d1b;text-decoration:none">o nás</a>
+  </nav>
+  <div class="zj-icons" style="display:flex;align-items:center;gap:12px;margin-left:12px">
+    <a class="zj-ic" href="#" aria-label="Hledat v článcích" title="Hledat v článcích"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m20 20-4.6-4.6"></path></svg></a>
+    <a class="zj-btn" href="#" style="display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:999px;background:#14563e;color:#fff;text-decoration:none;font-family:var(--zj-disp);font-weight:800;font-size:15px">do e-shopu →</a>
+    <label class="zj-ic zj-burger" aria-label="Menu"><input type="checkbox" id="zjMenu" style="position:absolute;opacity:0;pointer-events:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"></path></svg></label>
+  </div>
+</header>
+
+<div class="zj-marq" style="background:#14563e;color:#fff;overflow:hidden;white-space:nowrap;padding:24px 0;font-family:var(--zj-disp);font-weight:800;font-size:20px">
+  <div style="display:inline-block;animation:zjMarq 40s linear infinite"><span style="padding:0 44px">olivový olej</span><span style="padding:0 44px">vanilove</span><span style="padding:0 44px">cupuacu</span><span style="padding:0 44px">jeju</span><span style="padding:0 44px">pullulan</span><span style="padding:0 44px">lemon cake</span><span style="padding:0 44px">manuka tree</span><span style="padding:0 44px">acai berry</span><span style="padding:0 44px">marshmallow</span><span style="padding:0 44px">kozí mléko</span><span style="padding:0 44px">olivový olej</span><span style="padding:0 44px">vanilove</span><span style="padding:0 44px">cupuacu</span><span style="padding:0 44px">jeju</span><span style="padding:0 44px">pullulan</span><span style="padding:0 44px">lemon cake</span><span style="padding:0 44px">manuka tree</span><span style="padding:0 44px">acai berry</span><span style="padding:0 44px">marshmallow</span><span style="padding:0 44px">kozí mléko</span></div>
+</div>
+
+<section aria-label="Témata na úvod">
+<div class="zj-hero">
+<div class="zj-slide zj-s1">
+  <div class="zj-art">
+    <div class="zj-grow" style="position:absolute;right:9%;top:78px;width:410px;height:390px"><div style="width:100%;height:100%;background:#f4ecd6;border-radius:42% 58% 63% 37%/45% 40% 60% 55%;animation:zjBlob 9s ease-in-out infinite"></div></div>
+    <div style="position:absolute;left:40%;top:110px;width:190px;height:200px;background:#dce5d0;border-radius:50%;animation:zjFloat 7s ease-in-out infinite"></div>
+    <div style="position:absolute;right:31%;bottom:86px;width:136px;height:60px;background:#f7e2ea;border-radius:999px;--r:-12deg;animation:zjFloat 5s ease-in-out infinite"></div>
+    <div style="position:absolute;left:49%;top:320px;width:40px;height:40px;background:#f5ebb0;border-radius:50%;animation:zjFloat 4.5s ease-in-out infinite .3s"></div>
+    <div style="position:absolute;right:12%;bottom:68px;width:84px;height:84px;background:#5a3a24;border-radius:22px;--r:18deg;animation:zjFloat 6s ease-in-out infinite .6s"></div>
+    <div class="zj-popin" style="position:absolute;right:calc(9% + 205px - 85px);top:25px"><img class="zj-pop" src="assets/cut-vanilove-clean.png" alt="Ziaja Vanilove tělové sérum" style="position:relative;display:block;width:170px;height:384px;object-fit:contain;--r:5deg;animation:zjFloat 6s ease-in-out infinite"></div>
+    <svg viewBox="0 0 200 200" width="138" height="138" aria-hidden="true" style="position:absolute;right:5%;top:250px;animation:zjSpin 14s linear infinite">
+      <defs><path id="zjC1" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"></path></defs>
+      <circle cx="100" cy="100" r="96" fill="#4e4e94"></circle>
+      <text fill="#fff" style="font-family:var(--zj-disp);font-weight:800;font-size:21px;letter-spacing:3px"><textPath href="#zjC1">nová řada · vanilove · pro Tebe ·</textPath></text>
+    </svg>
+  </div>
+  <div style="position:relative;z-index:2;max-width:600px">
+    <span class="zj-in" style="font-family:'Patrick Hand',cursive;font-size:30px;color:#14563e;display:inline-block;transform:rotate(-4deg)">novinka na blogu ↘</span>
+    <h1 class="zj-h1 zj-in" style="margin:8px 0 20px;font-family:var(--zj-disp);font-weight:900;font-size:70px;line-height:74px;letter-spacing:-0.03em">suchá kůže v zimě? <span style="background:#f4ecd6;color:#4e4e94;padding:0 14px;border-radius:999px;display:inline-block">vanilková</span> záchrana</h1>
+    <p class="zj-in" style="margin:0 0 28px;font-size:20px;line-height:32px;color:#5f5a50;max-width:520px">Proč jsme vytvořili řadu Vanilove: tělové sérum, sprchový gel a krém s vůní bourbonské vanilky, které suchou pokožku v zimě vyživí a zahřejí.</p>
+    <div class="zj-in zj-btnrow" style="display:flex;flex-wrap:wrap;gap:14px">
+      <a class="zj-btn" href="clanek-urea.html" style="display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:999px;background:#1d1d1b;color:#fff;text-decoration:none;font-family:var(--zj-disp);font-weight:800;font-size:16px">jak na zimní péči</a>
+      <a class="zj-btn" href="#" style="display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:999px;border:2px solid #1d1d1b;color:#1d1d1b;text-decoration:none;font-family:var(--zj-disp);font-weight:800;font-size:16px">řada vanilove v e-shopu</a>
+    </div>
+  </div>
+</div>
+<div class="zj-slide zj-s2">
+  <div class="zj-art">
+    <div class="zj-grow" style="position:absolute;right:9%;top:78px;width:410px;height:390px"><div style="width:100%;height:100%;background:#dceaf6;border-radius:42% 58% 63% 37%/45% 40% 60% 55%;animation:zjBlob 9s ease-in-out infinite"></div></div>
+    <div style="position:absolute;left:40%;top:110px;width:190px;height:200px;background:#f5ebb0;border-radius:50%;animation:zjFloat 7s ease-in-out infinite"></div>
+    <div style="position:absolute;right:31%;bottom:86px;width:136px;height:60px;background:#d5eeea;border-radius:999px;--r:-12deg;animation:zjFloat 5s ease-in-out infinite"></div>
+    <div style="position:absolute;left:49%;top:320px;width:40px;height:40px;background:#f7e2ea;border-radius:50%;animation:zjFloat 4.5s ease-in-out infinite .3s"></div>
+    <div style="position:absolute;right:12%;bottom:68px;width:84px;height:84px;background:#283858;border-radius:22px;--r:18deg;animation:zjFloat 6s ease-in-out infinite .6s"></div>
+    <div class="zj-popin" style="position:absolute;right:calc(9% + 205px - 75px);top:44px"><img class="zj-pop" src="assets/cut-urea-nohy-clean.png" alt="Ziaja Med Urea 15% krém na nohy" style="position:relative;display:block;width:150px;height:346px;object-fit:contain;--r:5deg;animation:zjFloat 6s ease-in-out infinite"></div>
+    <svg viewBox="0 0 200 200" width="138" height="138" aria-hidden="true" style="position:absolute;right:5%;top:250px;animation:zjSpin 14s linear infinite">
+      <defs><path id="zjC2" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"></path></defs>
+      <circle cx="100" cy="100" r="96" fill="#2b6089"></circle>
+      <text fill="#fff" style="font-family:var(--zj-disp);font-weight:800;font-size:21px;letter-spacing:3px"><textPath href="#zjC2">aktivní látky · urea · 15 % ·</textPath></text>
+    </svg>
+  </div>
+  <div style="position:relative;z-index:2;max-width:600px">
+    <span class="zj-in" style="font-family:'Patrick Hand',cursive;font-size:30px;color:#14563e;display:inline-block;transform:rotate(-4deg)">nejčtenější článek ↘</span>
+    <h2 class="zj-h1 zj-in" style="margin:8px 0 20px;font-family:var(--zj-disp);font-weight:900;font-size:70px;line-height:74px;letter-spacing:-0.03em">hrubé paty a lokty? <span style="background:#dceaf6;color:#2b6089;padding:0 14px;border-radius:999px;display:inline-block">urea</span> to zvládne</h2>
+    <p class="zj-in" style="margin:0 0 28px;font-size:20px;line-height:32px;color:#5f5a50;max-width:520px">Proč ji pokožka potřebuje, proč záleží na koncentraci a který krém s ureou zvolit na nohy, ruce a tělo.</p>
+    <div class="zj-in zj-btnrow" style="display:flex;flex-wrap:wrap;gap:14px">
+      <a class="zj-btn" href="clanek-urea.html" style="display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:999px;background:#1d1d1b;color:#fff;text-decoration:none;font-family:var(--zj-disp);font-weight:800;font-size:16px">přečíst článek</a>
+      <a class="zj-btn" href="#" style="display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:999px;border:2px solid #1d1d1b;color:#1d1d1b;text-decoration:none;font-family:var(--zj-disp);font-weight:800;font-size:16px">produkty s ureou</a>
+    </div>
+  </div>
+</div>
+<div class="zj-slide zj-s3">
+  <div class="zj-art">
+    <div class="zj-grow" style="position:absolute;right:9%;top:78px;width:410px;height:390px"><div style="width:100%;height:100%;background:#dce5d0;border-radius:42% 58% 63% 37%/45% 40% 60% 55%;animation:zjBlob 9s ease-in-out infinite"></div></div>
+    <div style="position:absolute;left:40%;top:110px;width:190px;height:200px;background:#f5ebb0;border-radius:50%;animation:zjFloat 7s ease-in-out infinite"></div>
+    <div style="position:absolute;right:31%;bottom:86px;width:136px;height:60px;background:#f7e2ea;border-radius:999px;--r:-12deg;animation:zjFloat 5s ease-in-out infinite"></div>
+    <div style="position:absolute;left:49%;top:320px;width:40px;height:40px;background:#dceaf6;border-radius:50%;animation:zjFloat 4.5s ease-in-out infinite .3s"></div>
+    <div style="position:absolute;right:12%;bottom:68px;width:84px;height:84px;background:#14563e;border-radius:22px;--r:18deg;animation:zjFloat 6s ease-in-out infinite .6s"></div>
+    <div class="zj-popin" style="position:absolute;right:calc(9% + 205px - 90px);top:27px"><img class="zj-pop" src="assets/cut-pullulan-clean.png" alt="Ziaja Pullulan denní krém" style="position:relative;display:block;width:180px;height:380px;object-fit:contain;--r:5deg;animation:zjFloat 6s ease-in-out infinite"></div>
+    <svg viewBox="0 0 200 200" width="138" height="138" aria-hidden="true" style="position:absolute;right:5%;top:250px;animation:zjSpin 14s linear infinite">
+      <defs><path id="zjC3" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"></path></defs>
+      <circle cx="100" cy="100" r="96" fill="#4f6a44"></circle>
+      <text fill="#fff" style="font-family:var(--zj-disp);font-weight:800;font-size:21px;letter-spacing:3px"><textPath href="#zjC3">nová řada · pullulan · anti-age ·</textPath></text>
+    </svg>
+  </div>
+  <div style="position:relative;z-index:2;max-width:600px">
+    <span class="zj-in" style="font-family:'Patrick Hand',cursive;font-size:30px;color:#14563e;display:inline-block;transform:rotate(-4deg)">nová řada ↘</span>
+    <h2 class="zj-h1 zj-in" style="margin:8px 0 20px;font-family:var(--zj-disp);font-weight:900;font-size:70px;line-height:74px;letter-spacing:-0.03em">vrásky bez jehly? <span style="background:#dce5d0;color:#4f6a44;padding:0 14px;border-radius:999px;display:inline-block">pullulan</span> vyhlazuje</h2>
+    <p class="zj-in" style="margin:0 0 28px;font-size:20px;line-height:32px;color:#5f5a50;max-width:520px">Polysacharid, který pleť okamžitě vyhladí. Co umí, pro koho je a s čím ho v denní péči kombinovat.</p>
+    <div class="zj-in zj-btnrow" style="display:flex;flex-wrap:wrap;gap:14px">
+      <a class="zj-btn" href="#" style="display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:999px;background:#1d1d1b;color:#fff;text-decoration:none;font-family:var(--zj-disp);font-weight:800;font-size:16px">přečíst článek</a>
+      <a class="zj-btn" href="#" style="display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:999px;border:2px solid #1d1d1b;color:#1d1d1b;text-decoration:none;font-family:var(--zj-disp);font-weight:800;font-size:16px">řada pullulan v e-shopu</a>
+    </div>
+  </div>
+</div>
+<div class="zj-slide zj-s4">
+  <div class="zj-art">
+    <div class="zj-grow" style="position:absolute;right:9%;top:78px;width:410px;height:390px"><div style="width:100%;height:100%;background:#ebdfd2;border-radius:42% 58% 63% 37%/45% 40% 60% 55%;animation:zjBlob 9s ease-in-out infinite"></div></div>
+    <div style="position:absolute;left:40%;top:110px;width:190px;height:200px;background:#f5ebb0;border-radius:50%;animation:zjFloat 7s ease-in-out infinite"></div>
+    <div style="position:absolute;right:31%;bottom:86px;width:136px;height:60px;background:#dce5d0;border-radius:999px;--r:-12deg;animation:zjFloat 5s ease-in-out infinite"></div>
+    <div style="position:absolute;left:49%;top:320px;width:40px;height:40px;background:#f7e2ea;border-radius:50%;animation:zjFloat 4.5s ease-in-out infinite .3s"></div>
+    <div style="position:absolute;right:12%;bottom:68px;width:84px;height:84px;background:#1d1d1b;border-radius:22px;--r:18deg;animation:zjFloat 6s ease-in-out infinite .6s"></div>
+    <div class="zj-popin" style="position:absolute;right:calc(9% + 205px - 59px);top:22px"><img class="zj-pop" src="assets/cut-cupuacu-clean.png" alt="Ziaja Cupuacu bronzující tělové mléko" style="position:relative;display:block;width:118px;height:390px;object-fit:contain;--r:5deg;animation:zjFloat 6s ease-in-out infinite"></div>
+    <svg viewBox="0 0 200 200" width="138" height="138" aria-hidden="true" style="position:absolute;right:5%;top:250px;animation:zjSpin 14s linear infinite">
+      <defs><path id="zjC4" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"></path></defs>
+      <circle cx="100" cy="100" r="96" fill="#5a3a24"></circle>
+      <text fill="#fff" style="font-family:var(--zj-disp);font-weight:800;font-size:21px;letter-spacing:3px"><textPath href="#zjC4">recenze testerek · cupuacu ·</textPath></text>
+    </svg>
+  </div>
+  <div style="position:relative;z-index:2;max-width:600px">
+    <span class="zj-in" style="font-family:'Patrick Hand',cursive;font-size:30px;color:#14563e;display:inline-block;transform:rotate(-4deg)">otestováno 52 ženami ↘</span>
+    <h2 class="zj-h1 zj-in" style="margin:8px 0 20px;font-family:var(--zj-disp);font-weight:900;font-size:70px;line-height:74px;letter-spacing:-0.03em">bronz bez slunce? <span style="background:#ebdfd2;color:#5a3a24;padding:0 14px;border-radius:999px;display:inline-block">testerky</span> mají jasno</h2>
+    <p class="zj-in" style="margin:0 0 28px;font-size:20px;line-height:32px;color:#5f5a50;max-width:520px">Upřímné dojmy 52 testerek z peelingu a bronzujícího mléka Cupuacu: jak voní, jak se roztírají a jaký dávají odstín.</p>
+    <div class="zj-in zj-btnrow" style="display:flex;flex-wrap:wrap;gap:14px">
+      <a class="zj-btn" href="#" style="display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:999px;background:#1d1d1b;color:#fff;text-decoration:none;font-family:var(--zj-disp);font-weight:800;font-size:16px">přečíst recenze</a>
+      <a class="zj-btn" href="#" style="display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:999px;border:2px solid #1d1d1b;color:#1d1d1b;text-decoration:none;font-family:var(--zj-disp);font-weight:800;font-size:16px">řada cupuacu v e-shopu</a>
+    </div>
+  </div>
+</div>
+</div>
+<div class="zj-thumbs" role="radiogroup" aria-label="Vyber téma">
+  <label class="zj-th" style="--t:#f4ecd6;--c:#4e4e94"><input type="radio" name="zjH" id="zjH1" checked><span class="zj-thimg" style="background:#f4ecd6"><img src="assets/cut-vanilove-clean.png" alt=""></span><span><small>01 · suchá kůže v zimě</small><strong>Proč vznikla řada Vanilove</strong></span></label>
+  <label class="zj-th" style="--t:#dceaf6;--c:#2b6089"><input type="radio" name="zjH" id="zjH2"><span class="zj-thimg" style="background:#dceaf6"><img src="assets/cut-urea-nohy-clean.png" alt=""></span><span><small>02 · hrubé paty a lokty</small><strong>Urea: malá složka, velký účinek</strong></span></label>
+  <label class="zj-th" style="--t:#dce5d0;--c:#4f6a44"><input type="radio" name="zjH" id="zjH3"><span class="zj-thimg" style="background:#dce5d0"><img src="assets/cut-pullulan-clean.png" alt=""></span><span><small>03 · první vrásky</small><strong>Pullulan vyhlazuje bez jehly</strong></span></label>
+  <label class="zj-th" style="--t:#ebdfd2;--c:#5a3a24"><input type="radio" name="zjH" id="zjH4"><span class="zj-thimg" style="background:#ebdfd2"><img src="assets/cut-cupuacu-clean.png" alt=""></span><span><small>04 · samoopalování</small><strong>Cupuacu očima 52 testerek</strong></span></label>
+</div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:24px clamp(20px,4vw,56px) 56px">
+  <h2 style="font-family:var(--zj-disp);font-weight:900;font-size:44px;margin:0">nejnovější články</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:96px 28px;padding-top:72px" class="zj-latest">
+    <a class="zj-card zj-rise" href="#" style="display:block;background:#fff;border-radius:22px;text-decoration:none;color:#1d1d1b;border:1px solid #eee7d6;position:relative">
+      <div style="background:#f7e2ea;height:180px;border-radius:21px 21px 0 0;position:relative"><img class="zj-pop" src="assets/cut-marshmallow.png" alt="Ziaja Marshmallow sprchový gel" style="left:50%;margin-left:-33px;top:-44px;width:66px;height:212px;object-fit:contain"></div>
+      <div style="padding:22px"><span style="font-size:13px;color:#5f5a50">1. 12. 2026 · 3 min</span><h3 style="font-family:var(--zj-disp);font-weight:800;font-size:21px;line-height:28px;margin:8px 0 0">Objevte kouzlo Vánoc s dárkovými balíčky Ziaja</h3></div>
+    </a>
+    <a class="zj-card zj-rise" href="#" style="display:block;background:#fff;border-radius:22px;text-decoration:none;color:#1d1d1b;border:1px solid #eee7d6;position:relative">
+      <div style="background:#dceaf6;height:180px;border-radius:21px 21px 0 0;position:relative"><img class="zj-pop" src="assets/cut-jeju.png" alt="Ziaja Jeju cukrový peeling" style="left:50%;margin-left:-75px;top:-12px;width:150px;height:160px;object-fit:contain"></div>
+      <div style="padding:22px"><span style="font-size:13px;color:#5f5a50">2. 7. 2026 · 5 min</span><h3 style="font-family:var(--zj-disp);font-weight:800;font-size:21px;line-height:28px;margin:8px 0 0">Léto, slunce a moře: jak mít krásné vlasy i na dovolené</h3></div>
+    </a>
+    <a class="zj-card zj-rise" href="#" style="display:block;background:#fff;border-radius:22px;text-decoration:none;color:#1d1d1b;border:1px solid #eee7d6;position:relative">
+      <div style="background:#e4ebd5;height:180px;border-radius:21px 21px 0 0;position:relative"><img class="zj-pop" src="assets/cut-olivovy-olej.png" alt="Ziaja olivový šampon" style="left:50%;margin-left:-32px;top:-44px;width:64px;height:212px;object-fit:contain"></div>
+      <div style="padding:22px"><span style="font-size:13px;color:#5f5a50">18. 6. 2026 · 6 min</span><h3 style="font-family:var(--zj-disp);font-weight:800;font-size:21px;line-height:28px;margin:8px 0 0">Kyselina hyaluronová v péči o obličej</h3></div>
+    </a>
+  </div>
+</section>
+
+<section style="background:#14563e;position:relative;overflow:hidden;margin-bottom:72px">
+<div style="position:absolute;left:-60px;bottom:-90px;width:240px;height:240px;border-radius:50%;background:#3b7432;opacity:.55;animation:zjFloat 8s ease-in-out infinite"></div>
+<div style="max-width:1280px;margin:0 auto;padding:56px clamp(20px,4vw,56px) 60px;position:relative">
+  <span style="font-family:'Patrick Hand',cursive;font-size:26px;color:#f5ebb0">každá řada má svůj příběh</span>
+  <h2 style="font-family:var(--zj-disp);font-weight:900;font-size:36px;margin:2px 0 24px;color:#fff">vyber si podle řady</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:12px">
+    <a class="zj-chip" href="#" style="padding:14px 24px;border-radius:999px;background:#e4ebd5;color:#4a6b2a;font-family:var(--zj-disp);font-weight:800;font-size:20px;text-decoration:none">olivový olej</a>
+    <a class="zj-chip" href="#" style="padding:14px 24px;border-radius:999px;background:#f4ecd6;color:#4e4e94;font-family:var(--zj-disp);font-weight:800;font-size:20px;text-decoration:none">vanilove</a>
+    <a class="zj-chip" href="#" style="padding:14px 24px;border-radius:999px;background:#5a3a24;color:#fff;font-family:var(--zj-disp);font-weight:800;font-size:20px;text-decoration:none">cupuacu</a>
+    <a class="zj-chip" href="#" style="padding:14px 24px;border-radius:999px;background:#dceaf6;color:#2b6089;font-family:var(--zj-disp);font-weight:800;font-size:20px;text-decoration:none">jeju</a>
+    <a class="zj-chip" href="#" style="padding:14px 24px;border-radius:999px;background:#dce5d0;color:#4f6a44;font-family:var(--zj-disp);font-weight:800;font-size:20px;text-decoration:none">pullulan</a>
+    <a class="zj-chip" href="#" style="padding:14px 24px;border-radius:999px;background:#f5ebb0;color:#6e5a14;font-family:var(--zj-disp);font-weight:800;font-size:20px;text-decoration:none">lemon cake</a>
+    <a class="zj-chip" href="#" style="padding:14px 24px;border-radius:999px;background:#d5eeea;color:#1b6a61;font-family:var(--zj-disp);font-weight:800;font-size:20px;text-decoration:none">manuka tree</a>
+    <a class="zj-chip" href="#" style="padding:14px 24px;border-radius:999px;background:#283858;color:#fff;font-family:var(--zj-disp);font-weight:800;font-size:20px;text-decoration:none">acai berry</a>
+    <a class="zj-chip" href="#" style="padding:14px 24px;border-radius:999px;background:#f7e2ea;color:#9c3d64;font-family:var(--zj-disp);font-weight:800;font-size:20px;text-decoration:none">marshmallow</a>
+    <a class="zj-chip" href="#" style="padding:14px 24px;border-radius:999px;border:2px dashed #fff;color:#fff;font-family:var(--zj-disp);font-weight:800;font-size:20px;text-decoration:none">všechny řady →</a>
+  </div>
+</div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:24px clamp(20px,4vw,56px) 96px;position:relative">
+  <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:16px;margin-bottom:24px">
+    <h2 style="font-family:var(--zj-disp);font-weight:900;font-size:44px;margin:0">doporučujeme přečíst</h2>
+    <span style="font-family:'Patrick Hand',cursive;font-size:26px;color:#9c3d64;transform:rotate(-3deg);display:inline-block">vybrala redakce</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px;align-items:start;padding-top:96px" class="zj-rec">
+    <a class="zj-card zj-rise" href="clanek-urea.html" style="display:block;background:#dceaf6;border-radius:28px;padding:190px 28px 28px;text-decoration:none;color:#1d1d1b;position:relative">
+      <img class="zj-pop" src="assets/cut-urea-nohy-clean.png" alt="Ziaja Med Ultra Hydration Urea 15% krém na nohy" style="left:50%;margin-left:-60px;top:-80px;width:120px;height:278px;object-fit:contain">
+      <span style="position:absolute;top:-18px;right:24px;background:#9c3d64;color:#fff;font-family:var(--zj-disp);font-weight:900;font-size:14px;padding:8px 16px;border-radius:999px;animation:zjWiggle 2.4s ease-in-out infinite">nejčtenější</span>
+      <span style="display:inline-block;padding:5px 12px;border-radius:999px;background:#fff;color:#2b6089;font-family:var(--zj-disp);font-weight:800;font-size:13px">aktivní látky</span>
+      <h3 style="font-family:var(--zj-disp);font-weight:900;font-size:28px;line-height:34px;margin:12px 0 8px">Urea: nenápadná složka s velkým účinkem na pokožku</h3>
+      <p style="margin:0;font-size:16px;line-height:26px;color:#3f4a55">Proč ji pokožka potřebuje, v jaké koncentraci funguje a kde ji najdete.</p>
+    </a>
+    <a class="zj-card zj-rise" href="#" style="display:block;background:#5a3a24;color:#fff;border-radius:28px;padding:28px;text-decoration:none;position:relative">
+      <img src="assets/cut-testerky.jpg" alt="Peeling a bronzující mléko Cupuacu na koupelnové desce" style="display:block;width:100%;height:300px;object-fit:cover;object-position:50% 30%;border-radius:20px">
+      <span style="display:inline-block;margin-top:16px;padding:5px 12px;border-radius:999px;background:#ebdfd2;color:#5a3a24;font-family:var(--zj-disp);font-weight:800;font-size:13px">recenze testerek</span>
+      <h3 style="font-family:var(--zj-disp);font-weight:900;font-size:28px;line-height:34px;margin:12px 0 8px">Otestováno 52 ženami: co na cupuacu peeling říkaly testerky?</h3>
+      <p style="margin:0;font-size:16px;line-height:26px;color:#ebdfd2">Peeling a samoopalovací mléko pod drobnohledem.</p>
+    </a>
+    <a class="zj-card zj-rise" href="#" style="display:block;background:#dce5d0;border-radius:28px;padding:190px 28px 28px;text-decoration:none;color:#1d1d1b;position:relative">
+      <img class="zj-pop" src="assets/cut-pullulan.png" alt="Ziaja Pullulan denní krém" style="left:50%;margin-left:-66px;top:-80px;width:132px;height:278px;object-fit:contain">
+      <span style="display:inline-block;padding:5px 12px;border-radius:999px;background:#fff;color:#4f6a44;font-family:var(--zj-disp);font-weight:800;font-size:13px">nová řada</span>
+      <h3 style="font-family:var(--zj-disp);font-weight:900;font-size:28px;line-height:34px;margin:12px 0 8px">Pullulan: polysacharidová výplň vrásek</h3>
+      <p style="margin:0;font-size:16px;line-height:26px;color:#3f4a37">Okamžité vyhlazení bez injekcí. Co umí a pro koho je.</p>
+    </a>
+  </div>
+</section>
+
+<section style="background:#f5ebb0;position:relative;overflow:hidden">
+  <div style="position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:#fbf8f1;opacity:.6;animation:zjFloat 8s ease-in-out infinite"></div>
+  <div style="max-width:1280px;margin:0 auto;padding:88px clamp(20px,4vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px;align-items:center;position:relative">
+    <div>
+      <span style="font-family:'Patrick Hand',cursive;font-size:30px;color:#6e5a14;display:inline-block">aktivní látky</span>
+      <h2 style="font-family:var(--zj-disp);font-weight:900;font-size:52px;line-height:56px;margin:8px 0 16px">co je v kelímku?</h2>
+      <p style="font-size:18px;line-height:30px;margin:0 0 24px;max-width:460px">Slovníček látek z našich etiket. Ke každé najdete, co dělá, pro jakou pleť je a v kterých produktech ji máme.</p>
+      <a class="zj-btn" href="#" style="display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:999px;background:#1d1d1b;color:#fff;text-decoration:none;font-family:var(--zj-disp);font-weight:800">celý slovníček →</a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,170px);gap:24px;justify-content:center" class="zj-ingr">
+      <a class="zj-chip" href="#" style="width:170px;height:170px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:#1d1d1b"><b style="font-family:var(--zj-disp);font-size:26px">urea</b><small style="font-size:13px;color:#5f5a50">hydratace</small></a>
+      <a class="zj-chip" href="#" style="width:170px;height:170px;border-radius:50%;background:#14563e;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:#fff"><b style="font-family:var(--zj-disp);font-size:26px">ceramidy</b><small style="font-size:13px">bariéra</small></a>
+      <a class="zj-chip" href="#" style="width:170px;height:170px;border-radius:50%;background:#f7e2ea;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:#9c3d64"><b style="font-family:var(--zj-disp);font-size:26px">niacinamid</b><small style="font-size:13px">vitamín B3</small></a>
+      <a class="zj-chip" href="#" style="width:170px;height:170px;border-radius:50%;background:#dceaf6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:#2b6089"><b style="font-family:var(--zj-disp);font-size:26px">pullulan</b><small style="font-size:13px">vyhlazení</small></a>
+    </div>
+  </div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto 96px;padding:112px clamp(20px,4vw,56px) 0">
+  <div class="zj-nl" style="position:relative;background:#14563e;color:#fff;border-radius:40px;padding:64px clamp(24px,5vw,72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:32px;align-items:center">
+    <svg viewBox="0 0 200 200" width="130" height="130" aria-hidden="true" class="zj-hide-m" style="position:absolute;right:-30px;top:-50px;animation:zjSpin 12s linear infinite reverse">
+      <defs><path id="zjCirc2" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"></path></defs>
+      <circle cx="100" cy="100" r="96" fill="#f5ebb0"></circle>
+      <text fill="#1d1d1b" style="font-family:var(--zj-disp);font-weight:800;font-size:22px;letter-spacing:3px"><textPath href="#zjCirc2">jednou měsíčně · žádný spam ·</textPath></text>
+    </svg>
+    <div><span style="font-family:'Patrick Hand',cursive;font-size:30px;color:#f5ebb0">pro Tebe</span><h2 style="font-family:var(--zj-disp);font-weight:900;font-size:44px;line-height:48px;margin:6px 0 10px">novinky a tipy do e-mailu</h2><p style="margin:0;font-size:17px;line-height:28px;color:#e4ebd5">Nové články, novinky z řad a akce z e-shopu.</p></div>
+    <form style="display:flex;gap:8px;background:#fff;border-radius:999px;padding:6px">
+      <label for="zjMail" style="position:absolute;left:-9999px">E-mail</label>
+      <input id="zjMail" type="email" placeholder="váš e-mail" style="flex:1;min-width:0;border:0;outline:0;padding:0 18px;font:inherit;font-size:16px;background:transparent">
+      <button class="zj-btn" type="submit" style="height:48px;padding:0 24px;border:0;border-radius:999px;background:#1d1d1b;color:#fff;font-family:var(--zj-disp);font-weight:800;font-size:15px;cursor:pointer">přihlásit se</button>
+    </form>
+  </div>
+</section>
+
+<footer style="background:#1d1d1b;color:#fff;padding:56px clamp(20px,4vw,56px)">
+  <div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;align-items:flex-start">
+    <img src="assets/ziaja-pro-tebe-white.svg" alt="Ziaja pro Tebe" style="height:40px">
+    <nav aria-label="Patička" style="display:flex;flex-wrap:wrap;gap:24px;font-family:var(--zj-disp);font-weight:700"><a href="#" style="color:#fff">e-shop</a><a href="#" style="color:#fff">prodejny</a><a href="#" style="color:#fff">kontakt</a><a href="#" style="color:#fff">ochrana osobních údajů</a></nav>
+    <span style="font-size:14px;color:#cfcfcf">© 2026 Ziaja pro Tebe</span>
+  </div>
+</footer>
+</div>
+<script src="assets/zj-mobile.js" defer></script>
+</body>
+</html>
